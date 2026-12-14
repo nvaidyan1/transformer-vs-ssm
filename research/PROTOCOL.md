@@ -1,0 +1,7 @@
+# Frozen before the new CPU evaluations
+
+Exploratory checkpoint case studies on the two saved seed-zero models. Reproduce the original four-batch validation accuracies before measuring sensitivity. Use 128 calibration examples (seed 4100000000) and 512 fresh test examples (seed 4200000000) with four symbols at length 64. Score teacher-forced answer tokens. Summarize uncertainty over sequences, conditional on these weights.
+
+1. Change one symbol to the next legal ID, cycling the selected slot evenly. Update its teacher-forced copy. Compare with moving the same symbol to another legal empty location preserving order. Compare on the same movable subset. Expect the corresponding prediction to track the change and the controls to preserve the answer. Test that changing the future does not affect the marker prediction.
+2. Replace each of Δ, B and C individually in every layer with that layer's per-channel mean over calibration examples and time. Compare with unmodified accuracy and a no-op hook. Expect sensitivity, without predicting a ranking. Record the first layer state change across a single sequence. Do not interpret destructive interventions as training ablations.
+3. Simulate two key-blind baselines with the actual four-pair generator on 10000 sequences (seed 4300000000). Compare against the six recovered slot records. This is explicitly post hoc. No capacity sweep or additional training.

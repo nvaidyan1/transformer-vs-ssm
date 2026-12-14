@@ -52,3 +52,10 @@ graphify-out/
 
 # Kaggle kernel outputs, downloaded before being copied into results/
 .kaggle_out/
+
+# Local snapshot and private superseded notes
+/expn_frozen/
+/archive/
+
+# Public CPU notebook guide
+!notebooks/README.md

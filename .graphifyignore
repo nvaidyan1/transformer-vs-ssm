@@ -40,3 +40,6 @@ graphify-out/
 
 # Kaggle kernel outputs (raw downloads)
 .kaggle_out/
+
+expn_frozen/
+archive/
